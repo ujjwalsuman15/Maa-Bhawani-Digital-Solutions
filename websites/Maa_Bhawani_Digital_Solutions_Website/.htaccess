@@ -1,0 +1,46 @@
+# Maa Bhawani Digital Solutions - clean URL routing
+Options -Indexes
+RewriteEngine On
+
+# Force HTTPS (enable when SSL certificate is active)
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Canonical host: choose www or non-www consistently; currently non-www
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# Block access to internal/support files
+<FilesMatch "^(README\.txt|update_mbds\.py)$">
+  Require all denied
+</FilesMatch>
+
+# Clean routes -> HTML source files
+RewriteRule ^$ index.html [L]
+RewriteRule ^about-us/?$ about-us.html [L,NC]
+RewriteRule ^services/?$ services.html [L,NC]
+RewriteRule ^portfolio/?$ portfolio.html [L,NC]
+RewriteRule ^blog/?$ blog.html [L,NC]
+RewriteRule ^contact-us/?$ contact-us.html [L,NC]
+RewriteRule ^faqs/?$ faqs.html [L,NC]
+RewriteRule ^testimonials/?$ testimonials.html [L,NC]
+RewriteRule ^privacy-policy/?$ privacy-policy.html [L,NC]
+RewriteRule ^terms/?$ terms.html [L,NC]
+RewriteRule ^website-development/?$ website-development.html [L,NC]
+RewriteRule ^digital-marketing/?$ digital-marketing.html [L,NC]
+RewriteRule ^graphic-design-branding/?$ graphic-design-branding.html [L,NC]
+RewriteRule ^social-media-management/?$ social-media-management.html [L,NC]
+RewriteRule ^logo-design/?$ logo-design.html [L,NC]
+RewriteRule ^landing-page-development/?$ landing-page-development.html [L,NC]
+RewriteRule ^custom-software-development/?$ custom-software.html [L,NC]
+RewriteRule ^seo-services/?$ seo-services.html [L,NC]
+RewriteRule ^website-maintenance-support/?$ website-maintenance.html [L,NC]
+RewriteRule ^google-business-profile/?$ google-business-profile.html [L,NC]
+
+# Basic security headers (verify compatibility with hosting/CDN)
+<IfModule mod_headers.c>
+ Header always set X-Content-Type-Options "nosniff"
+ Header always set Referrer-Policy "strict-origin-when-cross-origin"
+ Header always set X-Frame-Options "SAMEORIGIN"
+ Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
